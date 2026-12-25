@@ -34,25 +34,23 @@ const ETAPA_TOTAL_EM1: Record<1 | 2 | 3, number> = {
   3: 35,
 };
 
-// Detecta "1ª série do Ensino Médio" a partir do texto salvo em `serie`
-function isPrimeiraSerieEM(serie: string) {
+// Detecta qualquer série do Ensino Médio (1EM, 2EM, 3EM, etc.)
+function isEnsinoMedio(serie: string) {
   if (!serie) return false;
 
   const s = serie.toUpperCase().trim();
 
-  // Caso específico do seu banco
-  if (s === "1EM") return true;
+  if (s === "1EM" || s === "2EM" || s === "3EM") return true;
 
-  // Fallback para descrições mais longas (se existirem no futuro)
   return (
-    s.includes("1ª") && s.includes("EM") ||
-    s.includes("1º") && s.includes("EM") ||
-    s.includes("PRIMEIRA") && s.includes("EM")
+    s.endsWith("EM") ||
+    s.includes("ENSINO MÉDIO") ||
+    s.includes("ENSINO MEDIO")
   );
 }
 
 function getEtapaTotals(serie: string, anoLetivo: number) {
-  if (isPrimeiraSerieEM(serie)) {
+  if (isEnsinoMedio(serie)) {
     return ETAPA_TOTAL_EM1;
   }
   return ETAPA_TOTAL_PADRAO;
