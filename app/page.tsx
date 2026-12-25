@@ -377,7 +377,10 @@ export default function Home() {
     ]);
   }
 
-  async function delLinha(id: number) {
+  async function delLinha(id: number, nomeAvaliacao?: string) {
+    if (!editAvaliacaoOn) return;
+    if (!confirm(`Excluir a avaliação "${nomeAvaliacao || "sem nome"}"?`)) return;
+
     setMsg("");
     const { error } = await supabase.from("notas").delete().eq("id", id);
     if (error) return setMsg(error.message);
@@ -1100,8 +1103,20 @@ export default function Home() {
 
                             <td className={`${td} text-right`}>
                               <button
-                                className="rounded-lg px-2 py-1 text-xs font-semibold text-red-700 hover:bg-red-50/80"
-                                onClick={() => delLinha(row.id)}
+                                type="button"
+                                disabled={!editAvaliacaoOn}
+                                title={
+                                  editAvaliacaoOn
+                                    ? "Excluir avaliação"
+                                    : "Exclusão bloqueada (ative 'Editar avaliações' no cabeçalho)"
+                                }
+                                className={[
+                                  "rounded-lg px-2 py-1 text-xs font-semibold",
+                                  editAvaliacaoOn
+                                    ? "text-red-700 hover:bg-red-50/80"
+                                    : "text-slate-300 opacity-50 cursor-not-allowed",
+                                ].join(" ")}
+                                onClick={() => delLinha(row.id, row.avaliacao)}
                               >
                                 🗑️
                               </button>
